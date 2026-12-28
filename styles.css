@@ -1,0 +1,62 @@
+/* Terminal / Kubernetes. Firma: la trayectoria como pipeline de CI/CD. */
+:root { color-scheme: dark; --bg: #111315; --surface: #181b1e; --line: #2b3035; --ink: #eef0f2; --ink-2: #c3c9cf; --muted: #949ca4; --accent: #5ccf8a; --accent-ink: #08170e;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); }
+.container { max-width: 1120px; margin-inline: auto; padding-inline: 32px; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; max-width: 18ch; }
+h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 32px; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 20px; font: 400 0.875rem var(--mono); color: var(--ink-2); }
+nav div, .actions { display: flex; flex-wrap: wrap; gap: 16px; }
+nav a { text-decoration: none; padding-block: 4px; }
+header { padding-block: 64px; }
+.lead { font-size: 1.1875rem; color: var(--ink-2); max-width: 58ch; margin-block: 24px 32px; }
+.btn { display: inline-block; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-weight: 500; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { color: var(--accent-ink); text-decoration: underline; }
+.pipeline { list-style: none; margin: 64px 0 0; padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.pipeline li { position: relative; padding-top: 36px; }
+.pipeline li::before { content: "✓"; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 500 0.8125rem var(--mono); }
+.pipeline li:not(:last-child)::after { content: ""; position: absolute; top: 12px; left: 32px; right: 8px; height: 1px; background: var(--accent); }
+.pipeline li:last-child::before { content: "▶"; background: var(--accent); color: var(--accent-ink); }
+.pipeline b { display: block; font-weight: 600; }
+.pipeline span, .when { font: 400 0.8125rem var(--mono); color: var(--muted); }
+main section, footer { padding-block: 64px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.about { font-size: 1.1875rem; color: var(--ink-2); max-width: 65ch; margin-bottom: 24px; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font: 400 0.8125rem var(--mono); }
+.tags li { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--ink-2); }
+ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+.trail { list-style: none; margin: 0; padding: 0; }
+.trail > li { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; padding-bottom: 40px; }
+.trail > li::before { content: ""; position: absolute; left: 220px; top: 8px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg); }
+.trail > li:first-child::before { background: var(--accent); }
+.trail > li:not(:last-child)::after { content: ""; position: absolute; left: 224px; top: 22px; bottom: -4px; width: 1px; background: var(--line); }
+.org { color: var(--ink-2); }
+.repos { border-top: 1px solid var(--line); }
+.repos article { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 8px 32px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.repos h3 { font: 500 1rem/1.6 var(--mono); }
+.repos p { color: var(--muted); max-width: 70ch; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+@media (max-width: 720px) {
+  .container { padding-inline: 16px; }
+  header { padding-block: 32px 48px; }
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .pipeline li { padding: 0 0 0 40px; }
+  .pipeline li:not(:last-child)::after { top: 28px; bottom: -16px; left: 12px; right: auto; width: 1px; height: auto; }
+  .trail > li, .repos article, .cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .trail > li { padding-left: 24px; }
+  .trail > li::before { left: 0; }
+  .trail > li:not(:last-child)::after { left: 4px; }
+  .cols { gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { :root { color-scheme: light; --bg: white; --surface: white; --ink: black; --ink-2: black; --muted: dimgray; --accent: black; --accent-ink: white; --line: silver; } nav, .actions { display: none; } }
+/* Texto justificado a todo el ancho de la columna */
+.lead, .about, .trail ul, .repos p, .cols ul { max-width: none; text-align: justify; hyphens: auto; }
+.trail ul li, .cols ul li { text-align-last: left; }
