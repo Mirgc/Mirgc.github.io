@@ -20,7 +20,7 @@ header { padding-block: 64px; }
 .btn { display: inline-block; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-weight: 500; }
 .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { color: var(--accent-ink); text-decoration: underline; }
-.pipeline { list-style: none; margin: 64px 0 0; padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.pipeline { list-style: none; margin: 0; padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .pipeline li { position: relative; padding-top: 36px; }
 .pipeline li::before { content: "✓"; position: absolute; top: 0; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 500 0.8125rem var(--mono); }
 .pipeline li:not(:last-child)::after { content: ""; position: absolute; top: 12px; left: 32px; right: 8px; height: 1px; background: var(--accent); }
@@ -48,7 +48,7 @@ ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
   .container { padding-inline: 16px; }
   nav div { gap: 12px; font-size: 0.8125rem; }
   header { padding-block: 32px 48px; }
-  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .pipeline li { padding: 0 0 0 40px; }
   .pipeline li:not(:last-child)::after { top: 28px; bottom: -16px; left: 12px; right: auto; width: 1px; height: auto; }
   .trail > li, .repos article, .cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -72,3 +72,14 @@ ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
 .skip:focus { top: 8px; }
 .skip:hover { color: var(--accent-ink); }
 main:focus { outline: none; }
+.tilt { display: block; margin-top: 64px; }
+@media (max-width: 720px) { .tilt { margin-top: 40px; } }
+/* Al bajar: cada puesto entra y la línea se dibuja. Sin soporte del navegador, todo se ve estático. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trail > li > * { animation: entra linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .trail > li:not(:last-child)::after { transform-origin: top; animation: dibuja linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes entra { from { opacity: 0; transform: translateY(32px); } }
+    @keyframes dibuja { from { transform: scaleY(0); } }
+  }
+}

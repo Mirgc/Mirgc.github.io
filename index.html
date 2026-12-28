@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" integrity="sha384-V5OsPSFodnBRCYBtnEg3ev1+LQOkFten8615zdwqP2wu+El8Pv32hvKtvJxmkfIo" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -24,7 +25,7 @@
 <h1>DevOps Engineer con oficio de producción</h1>
 <p class="lead">Kubernetes, GitLab CI, ArgoCD y Ansible, tras años manteniendo middleware en producción. Bilbao.</p>
 <div class="actions"><a class="btn btn--primary" href="https://www.linkedin.com/in/miriam-garcia-cubillo/">Escríbeme en LinkedIn</a><a class="btn" href="https://github.com/Mirgc">Ver GitHub</a></div>
-<ol class="pipeline" aria-label="Trayectoria"><li><b>Desarrollo</b><span>2009</span></li><li><b>Sistemas</b><span>2010 a 2017</span></li><li><b>Middleware</b><span>2017 a 2024</span></li><li><b>DevOps</b><span>2024 a hoy</span></li></ol>
+<div class="atropos tilt"><div class="atropos-scale"><div class="atropos-rotate"><div class="atropos-inner"><ol class="pipeline" aria-label="Trayectoria"><li data-atropos-offset="4"><b>Desarrollo</b><span>2009</span></li><li data-atropos-offset="4"><b>Sistemas</b><span>2010 a 2017</span></li><li data-atropos-offset="4"><b>Middleware</b><span>2017 a 2024</span></li><li data-atropos-offset="4"><b>DevOps</b><span>2024 a hoy</span></li></ol></div></div></div></div>
 </header>
 <main id="contenido" tabindex="-1">
 <section class="container" aria-labelledby="sobre"><h2 id="sobre">Vengo de la otra orilla</h2>
@@ -40,5 +41,12 @@
 </div></section>
 </main>
 <footer class="container" id="contacto"><h2>Hablemos de Kubernetes y plataformas cloud</h2><div class="actions"><a class="btn btn--primary" href="https://www.linkedin.com/in/miriam-garcia-cubillo/">Escríbeme en LinkedIn</a><a class="btn" href="https://github.com/Mirgc">Ver GitHub</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.js" integrity="sha384-gn0Nvz5sDelmG/fg9DRAf4gHYvWzEBqhT2E/jAz5ruZJtQR7+HTiqHRo0X4Dnubp" crossorigin="anonymous"></script>
+<script>
+// Solo con ratón: en táctil bloquearía el desplazamiento.
+if (window.Atropos && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  Atropos({ el: '.tilt', rotateXMax: 8, rotateYMax: 8, activeOffset: 16, shadow: false, highlight: false });
+}
+</script>
 </body>
 </html>
