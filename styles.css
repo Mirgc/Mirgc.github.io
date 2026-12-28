@@ -68,3 +68,7 @@ ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
 .stack dd { margin: 0; }
 .stack .tags { margin: 0; }
 @media (max-width: 720px) { .stack div { grid-template-columns: minmax(0, 1fr); } }
+.skip { position: absolute; left: 16px; top: -100px; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); border-radius: 8px; z-index: 1; }
+.skip:focus { top: 8px; }
+.skip:hover { color: var(--accent-ink); }
+main:focus { outline: none; }
